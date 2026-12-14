@@ -1,7 +1,8 @@
-From 78a2bd13dafc7b17e2d06564870f085071209ec4 Mon Sep 17 00:00:00 2001
+From 710059d14c5ff95c6e92726d86972eee0243a1b7 Mon Sep 17 00:00:00 2001
 From: Sachi King <nakato@nakato.io>
 Date: Tue, 5 Oct 2021 00:05:09 +1100
-Subject: [PATCH] Input: soc_button_array - support AMD variant Surface devices
+Subject: [PATCH 1/2] Input: soc_button_array - support AMD variant Surface
+ devices
 
 The power button on the AMD variant of the Surface Laptop uses the
 same MSHW0040 device ID as the 5th and later generation of Surface
@@ -75,10 +76,10 @@ index f08e29af5..918a81ca9 100644
 -- 
 2.56.1
 
-From fb3972ae8e82f1564d829da3c94230ec8c2117fd Mon Sep 17 00:00:00 2001
+From 85dcfe57bdd024be1d2bcdb10de2a4fa6cd3e451 Mon Sep 17 00:00:00 2001
 From: Sachi King <nakato@nakato.io>
 Date: Tue, 5 Oct 2021 00:22:57 +1100
-Subject: [PATCH] platform/surface: surfacepro3_button: don't load on amd
+Subject: [PATCH 2/2] platform/surface: surfacepro3_button: don't load on amd
  variant
 
 The AMD variant of the Surface Laptop report 0 for their OEM platform

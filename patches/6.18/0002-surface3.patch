@@ -1,8 +1,8 @@
-From 7c5ef9f39ed2e22e71bbf0ce0582b59f76a6aba9 Mon Sep 17 00:00:00 2001
+From 86c95f9f0d99898c531421c9527a3ff9f17d7033 Mon Sep 17 00:00:00 2001
 From: Tsuchiya Yuto <kitakar@gmail.com>
 Date: Sun, 18 Oct 2020 16:42:44 +0900
-Subject: [PATCH] (surface3-oemb) add DMI matches for Surface 3 with broken DMI
- table
+Subject: [PATCH 1/2] (surface3-oemb) add DMI matches for Surface 3 with broken
+ DMI table
 
 On some Surface 3, the DMI table gets corrupted for unknown reasons
 and breaks existing DMI matching used for device-specific quirks.
@@ -99,11 +99,11 @@ index e4c3492a0..0b930c91b 100644
 -- 
 2.56.1
 
-From 0550b4e8f789afa5f33550a597321fcb28fcdce9 Mon Sep 17 00:00:00 2001
+From 7d23834a3c51f9048e72c19056112ba10d7b6cfd Mon Sep 17 00:00:00 2001
 From: kitakar5525 <34676735+kitakar5525@users.noreply.github.com>
 Date: Fri, 6 Dec 2019 23:10:30 +0900
-Subject: [PATCH] surface3-spi: workaround: disable DMA mode to avoid crash by
- default
+Subject: [PATCH 2/2] surface3-spi: workaround: disable DMA mode to avoid crash
+ by default
 
 On Arch Linux kernel at least after 4.19, touch input is broken after suspend
 (s2idle).

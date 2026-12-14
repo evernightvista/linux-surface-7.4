@@ -1,8 +1,8 @@
-From b0ecf0b60f5d6b25aa9a74148c2391ac4bdb044b Mon Sep 17 00:00:00 2001
+From 121c49bcccfd7d391af53356092d920255538772 Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Sun, 10 Oct 2021 20:56:57 +0200
-Subject: [PATCH] ACPI: delay enumeration of devices with a _DEP pointing to an
- INT3472 device
+Subject: [PATCH 01/11] ACPI: delay enumeration of devices with a _DEP pointing
+ to an INT3472 device
 
 The clk and regulator frameworks expect clk/regulator consumer-devices
 to have info about the consumed clks/regulators described in the device's
@@ -74,10 +74,11 @@ index ab8382c81..6eae2236e 100644
 -- 
 2.56.1
 
-From 96048cf448ebd11c03c38ecae40064e5ecccee04 Mon Sep 17 00:00:00 2001
+From 8a1c9a5b9755f99b54b2f1d275458f4593255da2 Mon Sep 17 00:00:00 2001
 From: zouxiaoh <xiaohong.zou@intel.com>
 Date: Fri, 25 Jun 2021 08:52:59 +0800
-Subject: [PATCH] iommu: intel-ipu: use IOMMU passthrough mode for Intel IPUs
+Subject: [PATCH 02/11] iommu: intel-ipu: use IOMMU passthrough mode for Intel
+ IPUs
 
 Intel IPU(Image Processing Unit) has its own (IO)MMU hardware,
 The IPU driver allocates its own page table that is not mapped
@@ -184,10 +185,10 @@ index 05fcb295d..717701165 100644
 -- 
 2.56.1
 
-From 6bc623d9c6c9eea1fcbe7ebc153e92379d16039f Mon Sep 17 00:00:00 2001
+From 7e65c165d4a2cbcf06f4c27f8c70c836faaeaf3a Mon Sep 17 00:00:00 2001
 From: Daniel Scally <djrscally@gmail.com>
 Date: Sun, 10 Oct 2021 20:57:02 +0200
-Subject: [PATCH] platform/x86: int3472: Enable I2c daisy chain
+Subject: [PATCH 03/11] platform/x86: int3472: Enable I2c daisy chain
 
 The TPS68470 PMIC has an I2C passthrough mode through which I2C traffic
 can be forwarded to a device connected to the PMIC as though it were
@@ -221,10 +222,11 @@ index 013340569..9e0763bdc 100644
 -- 
 2.56.1
 
-From 4af88498fa779005c01eba26d2d3b5e08d71b0c1 Mon Sep 17 00:00:00 2001
+From 1c9c8674d894ab35aec80ce1886c0b6370d34b99 Mon Sep 17 00:00:00 2001
 From: Daniel Scally <dan.scally@ideasonboard.com>
 Date: Tue, 21 Mar 2023 13:45:26 +0000
-Subject: [PATCH] media: i2c: Clarify that gain is Analogue gain in OV7251
+Subject: [PATCH 04/11] media: i2c: Clarify that gain is Analogue gain in
+ OV7251
 
 Update the control ID for the gain control in the ov7251 driver to
 V4L2_CID_ANALOGUE_GAIN.
@@ -260,10 +262,10 @@ index 27afc3fc0..28b192c9a 100644
 -- 
 2.56.1
 
-From e217cd4add99da2a68177bdb2555e321edc0af68 Mon Sep 17 00:00:00 2001
+From 5f7968049174c1ccb6d9dd34731813af29724bd4 Mon Sep 17 00:00:00 2001
 From: Daniel Scally <dan.scally@ideasonboard.com>
 Date: Wed, 22 Mar 2023 11:01:42 +0000
-Subject: [PATCH] media: v4l2-core: Acquire privacy led in
+Subject: [PATCH 05/11] media: v4l2-core: Acquire privacy led in
  v4l2_async_register_subdev()
 
 The current call to v4l2_subdev_get_privacy_led() is contained in
@@ -311,10 +313,10 @@ index bbe52ec8e..8e6abaa1d 100644
 -- 
 2.56.1
 
-From 629dabe50bbc08cd19756378a04b491ed0fd238c Mon Sep 17 00:00:00 2001
+From 3bfaa3612c90357c6ba5aae1f95eb5088b61f2b1 Mon Sep 17 00:00:00 2001
 From: Kate Hsuan <hpa@redhat.com>
 Date: Tue, 21 Mar 2023 23:37:16 +0800
-Subject: [PATCH] platform: x86: int3472: Add MFD cell for tps68470 LED
+Subject: [PATCH 06/11] platform: x86: int3472: Add MFD cell for tps68470 LED
 
 Add MFD cell for tps68470-led.
 
@@ -352,10 +354,10 @@ index 9e0763bdc..0976b2679 100644
 -- 
 2.56.1
 
-From 9bae85a386ee615117f140ad13f7832fd554d980 Mon Sep 17 00:00:00 2001
+From 202e0f812263ebff6d11002eaa83217dc3514e30 Mon Sep 17 00:00:00 2001
 From: Kate Hsuan <hpa@redhat.com>
 Date: Tue, 21 Mar 2023 23:37:17 +0800
-Subject: [PATCH] include: mfd: tps68470: Add masks for LEDA and LEDB
+Subject: [PATCH 07/11] include: mfd: tps68470: Add masks for LEDA and LEDB
 
 Add flags for both LEDA(TPS68470_ILEDCTL_ENA), LEDB
 (TPS68470_ILEDCTL_ENB), and current control mask for LEDB
@@ -393,10 +395,10 @@ index 7807fa329..2d2abb25b 100644
 -- 
 2.56.1
 
-From d11ac2a722444c9a70ca344bcd7aa5ed49b0e01a Mon Sep 17 00:00:00 2001
+From b4588d5f63c3774167fa98c670441767639a2966 Mon Sep 17 00:00:00 2001
 From: Kate Hsuan <hpa@redhat.com>
 Date: Tue, 21 Mar 2023 23:37:18 +0800
-Subject: [PATCH] leds: tps68470: Add LED control for tps68470
+Subject: [PATCH 08/11] leds: tps68470: Add LED control for tps68470
 
 There are two LED controllers, LEDA indicator LED and LEDB flash LED for
 tps68470. LEDA can be enabled by setting TPS68470_ILEDCTL_ENA. Moreover,
@@ -644,10 +646,10 @@ index 000000000..35aeb5db8
 -- 
 2.56.1
 
-From a65eac11b452e433aef5dbd0d8a90be7d8784da0 Mon Sep 17 00:00:00 2001
+From 13580882adcc0706b59aeed93aebaba18b1babbd Mon Sep 17 00:00:00 2001
 From: mojyack <mojyack@gmail.com>
 Date: Tue, 26 Mar 2024 05:55:44 +0900
-Subject: [PATCH] media: i2c: dw9719: fix probe error on surface go 2
+Subject: [PATCH 09/11] media: i2c: dw9719: fix probe error on surface go 2
 
 On surface go 2, sometimes probing dw9719 fails with "dw9719: probe of i2c-INT347A:00-VCM failed with error -121".
 The -121(-EREMOTEIO) is came from drivers/i2c/busses/i2c-designware-common.c:575, and indicates the initialize occurs too early.
@@ -676,10 +678,10 @@ index 032fbcb98..e03a1d8cd 100644
 -- 
 2.56.1
 
-From 1492708635f94c95706d1e528c2c9e6b2e50bbcc Mon Sep 17 00:00:00 2001
+From ebadfc21490003ac652615fd323cd0209811fc6f Mon Sep 17 00:00:00 2001
 From: Tooraj Taraz <tooraj.taraz@yahoo.com>
 Date: Wed, 31 Dec 2025 00:35:50 +0100
-Subject: [PATCH] Add camera support for Surface Pro 9
+Subject: [PATCH 10/11] Add camera support for Surface Pro 9
 
 Experimental camera support for the Surface Pro 9.
 
@@ -1017,10 +1019,10 @@ index 6ebfaa141..8e22537a4 100644
 -- 
 2.56.1
 
-From a65d193d7787e25e4147a4914f4625f148a87950 Mon Sep 17 00:00:00 2001
+From dfded0902aa02932a9e6f8b8241c7acd7324540c Mon Sep 17 00:00:00 2001
 From: gabrielstedman <gabrielstedman@users.noreply.github.com>
 Date: Fri, 13 Mar 2026 08:52:07 +0000
-Subject: [PATCH] media: ipu-bridge: Add front camera rotation quirks for
+Subject: [PATCH 11/11] media: ipu-bridge: Add front camera rotation quirks for
  Surface Pro 8 and 9
 
 On the Surface Pro 8 and 9, camera rotation in `ssdb.degree` is `0` (no rotation) but should be `180`. Fix this with a quirk.

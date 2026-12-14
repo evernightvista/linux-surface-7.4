@@ -1,7 +1,7 @@
-From 105b1b849378c8a90d436b05ceed6fd24a353b0c Mon Sep 17 00:00:00 2001
+From 64787daf687bdbe8e9082f2a37223a7a7196d779 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Ciar=C3=A1n=20Coffey?= <github@ccoffey.ie>
 Date: Fri, 10 Oct 2025 19:04:03 +0100
-Subject: [PATCH] HID: Add hid-surface driver to filter BTN_0 (FN key)
+Subject: [PATCH 1/2] HID: Add hid-surface driver to filter BTN_0 (FN key)
 
 The Surface Aggregator Module firmware incorrectly reports the FN key
 as BTN_0 (button 256) through runtime HID events. This button can get
@@ -156,11 +156,11 @@ index 000000000..a171ea656
 -- 
 2.56.1
 
-From c36fbfbb8b283f176d52889e685df54729823399 Mon Sep 17 00:00:00 2001
+From e204cf7bbbfe0e35175968ff62123a0553dad415 Mon Sep 17 00:00:00 2001
 From: LegendaryFire <tristan.balon@outlook.com>
 Date: Fri, 13 Mar 2026 10:16:37 +0100
-Subject: [PATCH] hid/multitouch: Prevent mode set on Surface Laptop Studio 2
- touch pad
+Subject: [PATCH 2/2] hid/multitouch: Prevent mode set on Surface Laptop Studio
+ 2 touch pad
 
 Note: Is this still required with MT_QUIRK_KEEP_LATENCY_ON_CLOSE now
 being available?
