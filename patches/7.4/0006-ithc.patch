@@ -102,8 +102,8 @@ diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
 index 5dbf25aa7..38b3bc5bf 100644
 --- a/drivers/hid/Makefile
 +++ b/drivers/hid/Makefile
-@@ -187,3 +187,4 @@ obj-$(CONFIG_SURFACE_HID_CORE)  += surface-hid/
- obj-$(CONFIG_INTEL_THC_HID)     += intel-thc-hid/
+@@ -188,3 +188,4 @@ obj-$(CONFIG_INTEL_THC_HID)     += intel-thc-hid/
+ obj-$(CONFIG_ZOTAC_ZONE_HID)     += zotac-zone-hid/
  
  obj-$(CONFIG_HID_IPTS)          += ipts/
 +obj-$(CONFIG_HID_ITHC)          += ithc/
